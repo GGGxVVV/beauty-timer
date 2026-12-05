@@ -43,9 +43,8 @@ class TimerScreen extends StatelessWidget {
     if (s.mode == TimerMode.countDown) {
       subText = '${s.countDownLabel}  |  経過:${s.elapsedAlertsLabel}';
     } else if (s.countUpLimitSeconds > 0) {
-      final remPart = s.remainingAlerts.isNotEmpty
-          ? '  残り:${s.remainingAlertsLabel}'
-          : '';
+      final remPart =
+          s.remainingAlerts.isNotEmpty ? '  残り:${s.remainingAlertsLabel}' : '';
       subText = '上限:${s.countUpLimitLabel}  経過:${s.elapsedAlertsLabel}$remPart';
     } else {
       subText = '無制限  |  経過:${s.elapsedAlertsLabel}';
@@ -106,8 +105,8 @@ class TimerScreen extends StatelessWidget {
     if (!isActive) return const SizedBox(height: 8);
 
     final isCountDown = provider.settings.mode == TimerMode.countDown;
-    final showCountUpRemaining = !isCountDown &&
-        provider.settings.countUpLimitSeconds > 0;
+    final showCountUpRemaining =
+        !isCountDown && provider.settings.countUpLimitSeconds > 0;
     // カウントダウンも残りアラートを表示
     final showRemainingAlerts = isCountDown
         ? provider.settings.remainingAlerts.isNotEmpty
@@ -119,7 +118,8 @@ class TimerScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF1A1F30),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFF44FF88).withValues(alpha: 0.25)),
+        border:
+            Border.all(color: const Color(0xFF44FF88).withValues(alpha: 0.25)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -129,11 +129,13 @@ class TimerScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Row(children: [
-                const Icon(Icons.arrow_upward, color: Color(0xFF44FF88), size: 14),
+                const Icon(Icons.arrow_upward,
+                    color: Color(0xFF44FF88), size: 14),
                 const SizedBox(width: 4),
                 Text('経過時間アラート',
                     style: TextStyle(
-                        color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                        color: Colors.white.withValues(alpha: 0.6),
+                        fontSize: 11)),
                 const SizedBox(width: 6),
                 _IntervalBadgeList(
                   intervals: provider.settings.elapsedAlerts,
@@ -142,7 +144,6 @@ class TimerScreen extends StatelessWidget {
                   absolutePrefix: '経過',
                 ),
               ]),
-
             ],
           ),
           // ── 残り時間アラート行（カウントアップ+上限 または カウントダウン）──
@@ -152,11 +153,13 @@ class TimerScreen extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Row(children: [
-                  const Icon(Icons.arrow_downward, color: Color(0xFFFF4444), size: 14),
+                  const Icon(Icons.arrow_downward,
+                      color: Color(0xFFFF4444), size: 14),
                   const SizedBox(width: 4),
                   Text('残り時間アラート',
                       style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.6), fontSize: 11)),
+                          color: Colors.white.withValues(alpha: 0.6),
+                          fontSize: 11)),
                   const SizedBox(width: 6),
                   _IntervalBadgeList(
                     intervals: provider.settings.remainingAlerts,
@@ -166,7 +169,6 @@ class TimerScreen extends StatelessWidget {
                     absolutePrefix: '残',
                   ),
                 ]),
-
               ],
             ),
           ],
@@ -239,7 +241,8 @@ class _MainActionButton extends StatelessWidget {
     final isPaused = state == TimerState.paused;
 
     final color = isPaused ? const Color(0xFFFFD700) : const Color(0xFF44FF88);
-    final darkColor = isPaused ? const Color(0xFFCC9900) : const Color(0xFF00CC55);
+    final darkColor =
+        isPaused ? const Color(0xFFCC9900) : const Color(0xFF00CC55);
 
     return GestureDetector(
       onTap: () {
@@ -333,8 +336,10 @@ class _IntervalBadgeList extends StatelessWidget {
   final List<int> intervals;
   final Color color;
   final String emptyLabel;
+
   /// true のとき絶対値ラベル（durationLabel形式）
   final bool useAbsoluteLabel;
+
   /// 絶対値モード時のプレフィックス（「経過」「残」など）
   final String absolutePrefix;
 
@@ -403,8 +408,7 @@ class _SeekBar extends StatelessWidget {
           const SizedBox(width: 4),
           Text('時間を進める / 戻す',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.35),
-                  fontSize: 10)),
+                  color: Colors.white.withValues(alpha: 0.35), fontSize: 10)),
         ]),
         const SizedBox(height: 6),
         // ─ 戻す / 進む ─
@@ -451,9 +455,7 @@ class _SeekBar extends StatelessWidget {
           const SizedBox(width: 4),
           Text(label,
               style: TextStyle(
-                  color: color,
-                  fontSize: 12,
-                  fontWeight: FontWeight.bold)),
+                  color: color, fontSize: 12, fontWeight: FontWeight.bold)),
         ]),
       ),
     );
@@ -461,11 +463,11 @@ class _SeekBar extends StatelessWidget {
 
   void _showSeekDialog(BuildContext context, {required bool forward}) {
     final hourCtrl = TextEditingController(text: '0');
-    final minCtrl  = TextEditingController(text: '0');
-    final secCtrl  = TextEditingController(text: '0');
+    final minCtrl = TextEditingController(text: '0');
+    final secCtrl = TextEditingController(text: '0');
     final color = forward ? const Color(0xFF44AAFF) : const Color(0xFFFFAA44);
     final title = forward ? '時間を進める' : '時間を戻す';
-    final icon  = forward ? Icons.fast_forward : Icons.fast_rewind;
+    final icon = forward ? Icons.fast_forward : Icons.fast_rewind;
 
     showDialog(
       context: context,
@@ -490,29 +492,27 @@ class _SeekBar extends StatelessWidget {
             Row(children: [
               _SeekField(ctrl: hourCtrl, label: '時間', color: color),
               _seqSep(),
-              _SeekField(ctrl: minCtrl,  label: '分',   color: color),
+              _SeekField(ctrl: minCtrl, label: '分', color: color),
               _seqSep(),
-              _SeekField(ctrl: secCtrl,  label: '秒',   color: color),
+              _SeekField(ctrl: secCtrl, label: '秒', color: color),
             ]),
             const SizedBox(height: 8),
             Text('0:00:00 は何もしません',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    fontSize: 10)),
+                    color: Colors.white.withValues(alpha: 0.35), fontSize: 10)),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
             child: Text('キャンセル',
-                style:
-                    TextStyle(color: Colors.white.withValues(alpha: 0.5))),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.5))),
           ),
           ElevatedButton(
             onPressed: () {
               final h = int.tryParse(hourCtrl.text) ?? 0;
-              final m = int.tryParse(minCtrl.text)  ?? 0;
-              final s = int.tryParse(secCtrl.text)  ?? 0;
+              final m = int.tryParse(minCtrl.text) ?? 0;
+              final s = int.tryParse(secCtrl.text) ?? 0;
               final total = h * 3600 + m * 60 + s;
               if (total > 0) {
                 provider.seekBy(forward ? total : -total);
@@ -568,6 +568,11 @@ class _SeekField extends StatelessWidget {
             child: TextField(
               controller: ctrl,
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              onEditingComplete: () =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
                 LengthLimitingTextInputFormatter(2),
@@ -605,14 +610,24 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
 
   // 経過アラート用プリセット（絶対値、秒）
   static const _elapsedPresets = [
-    ('30秒', 30), ('1分', 60), ('2分', 120),
-    ('3分', 180), ('5分', 300), ('10分', 600), ('20分', 1200),
+    ('30秒', 30),
+    ('1分', 60),
+    ('2分', 120),
+    ('3分', 180),
+    ('5分', 300),
+    ('10分', 600),
+    ('20分', 1200),
   ];
 
   // 残り時間アラート用プリセット（絶対値、秒）
   static const _remainingPresets = [
-    ('10秒', 10), ('30秒', 30), ('1分', 60),
-    ('2分', 120), ('3分', 180), ('5分', 300), ('10分', 600),
+    ('10秒', 10),
+    ('30秒', 30),
+    ('1分', 60),
+    ('2分', 120),
+    ('3分', 180),
+    ('5分', 300),
+    ('10分', 600),
   ];
 
   bool get _canShowRemaining =>
@@ -626,10 +641,9 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
   List<(String, int)> get _currentPresets =>
       _showRemaining && _canShowRemaining ? _remainingPresets : _elapsedPresets;
 
-  Color get _accentColor =>
-      _showRemaining && _canShowRemaining
-          ? const Color(0xFFFF4444)
-          : const Color(0xFF44FF88);
+  Color get _accentColor => _showRemaining && _canShowRemaining
+      ? const Color(0xFFFF4444)
+      : const Color(0xFF44FF88);
 
   void _toggle(int sec) {
     final list = List<int>.from(_currentList);
@@ -678,16 +692,14 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
             const SizedBox(width: 8),
             Text('タップで追加/削除',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    fontSize: 10)),
+                    color: Colors.white.withValues(alpha: 0.35), fontSize: 10)),
           ]),
           const SizedBox(height: 8),
         ] else ...[
           Row(children: [
             Text('経過アラート タップで追加/削除',
                 style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.35),
-                    fontSize: 10)),
+                    color: Colors.white.withValues(alpha: 0.35), fontSize: 10)),
           ]),
           const SizedBox(height: 6),
         ],
@@ -747,8 +759,7 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
               children: [
                 Text('設定中: ',
                     style: TextStyle(
-                        color: accent.withValues(alpha: 0.6),
-                        fontSize: 10)),
+                        color: accent.withValues(alpha: 0.6), fontSize: 10)),
                 ...(List<int>.from(current)..sort()).map((s) => Padding(
                     padding: const EdgeInsets.only(right: 4),
                     child: Container(
@@ -762,9 +773,9 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            (_showRemaining && _canShowRemaining)
-                                ? '残り${TimerSettings.durationLabel(s)}'
-                                : '経過${TimerSettings.durationLabel(s)}',
+                              (_showRemaining && _canShowRemaining)
+                                  ? '残り${TimerSettings.durationLabel(s)}'
+                                  : '経過${TimerSettings.durationLabel(s)}',
                               style: TextStyle(
                                   color: accent,
                                   fontSize: 10,
@@ -773,8 +784,7 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
                           GestureDetector(
                             onTap: () => _toggle(s),
                             child: Icon(Icons.close,
-                                size: 10,
-                                color: accent.withValues(alpha: 0.7)),
+                                size: 10, color: accent.withValues(alpha: 0.7)),
                           ),
                         ],
                       ),
@@ -792,8 +802,7 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
     return GestureDetector(
       onTap: () => _showCustomDialog(context, accent),
       child: Container(
-        padding:
-            const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(14),
@@ -804,8 +813,7 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
           const SizedBox(width: 4),
           Text('カスタム',
               style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.7),
-                  fontSize: 12)),
+                  color: Colors.white.withValues(alpha: 0.7), fontSize: 12)),
         ]),
       ),
     );
@@ -878,7 +886,8 @@ class _IntervalQuickBarState extends State<_IntervalQuickBar> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('追加', style: TextStyle(fontWeight: FontWeight.bold)),
+            child:
+                const Text('追加', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -947,6 +956,10 @@ class _DialogField extends StatelessWidget {
           child: TextField(
             controller: ctrl,
             keyboardType: TextInputType.number,
+            textInputAction: TextInputAction.done,
+            onTapOutside: (_) => FocusManager.instance.primaryFocus?.unfocus(),
+            onEditingComplete: () =>
+                FocusManager.instance.primaryFocus?.unfocus(),
             inputFormatters: [
               FilteringTextInputFormatter.digitsOnly,
               LengthLimitingTextInputFormatter(2),
@@ -997,20 +1010,24 @@ class _SettingsSheetState extends State<_SettingsSheet> {
 
     final cd = _settings.countDownTotalSeconds;
     _cdHourCtrl = TextEditingController(text: '${cd ~/ 3600}');
-    _cdMinCtrl  = TextEditingController(text: '${(cd % 3600) ~/ 60}');
-    _cdSecCtrl  = TextEditingController(text: '${cd % 60}');
+    _cdMinCtrl = TextEditingController(text: '${(cd % 3600) ~/ 60}');
+    _cdSecCtrl = TextEditingController(text: '${cd % 60}');
 
     final cu = _settings.countUpLimitSeconds;
     _cuHourCtrl = TextEditingController(text: '${cu ~/ 3600}');
-    _cuMinCtrl  = TextEditingController(text: '${(cu % 3600) ~/ 60}');
-    _cuSecCtrl  = TextEditingController(text: '${cu % 60}');
+    _cuMinCtrl = TextEditingController(text: '${(cu % 3600) ~/ 60}');
+    _cuSecCtrl = TextEditingController(text: '${cu % 60}');
   }
 
   @override
   void dispose() {
     for (final c in [
-      _cdHourCtrl, _cdMinCtrl, _cdSecCtrl,
-      _cuHourCtrl, _cuMinCtrl, _cuSecCtrl,
+      _cdHourCtrl,
+      _cdMinCtrl,
+      _cdSecCtrl,
+      _cuHourCtrl,
+      _cuMinCtrl,
+      _cuSecCtrl,
     ]) {
       c.dispose();
     }
@@ -1034,10 +1051,10 @@ class _SettingsSheetState extends State<_SettingsSheet> {
         remainingAlerts: _settings.remainingAlerts,
       ));
     } else {
-      final cdTotal = _toSec(_cdHourCtrl, _cdMinCtrl, _cdSecCtrl)
-          .clamp(5, 99 * 3600);
-      final cuLimit = _toSec(_cuHourCtrl, _cuMinCtrl, _cuSecCtrl)
-          .clamp(0, 99 * 3600);
+      final cdTotal =
+          _toSec(_cdHourCtrl, _cdMinCtrl, _cdSecCtrl).clamp(5, 99 * 3600);
+      final cuLimit =
+          _toSec(_cuHourCtrl, _cuMinCtrl, _cuSecCtrl).clamp(0, 99 * 3600);
       widget.provider.updateSettings(_settings.copyWith(
         countDownTotalSeconds: cdTotal,
         countUpLimitSeconds: cuLimit,
@@ -1099,208 +1116,238 @@ class _SettingsSheetState extends State<_SettingsSheet> {
             color: Color(0xFF111827),
             borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
           ),
-          child: Column(
-            children: [
-              // ハンドル
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Center(
-                  child: Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(2),
+          child: GestureDetector(
+            behavior: HitTestBehavior.translucent,
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Padding(
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom),
+              child: Column(
+                children: [
+                  // ハンドル
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Center(
+                      child: Container(
+                        width: 40,
+                        height: 4,
+                        decoration: BoxDecoration(
+                          color: Colors.white.withValues(alpha: 0.2),
+                          borderRadius: BorderRadius.circular(2),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-              ),
-              Expanded(
-                child: ListView(
-                  controller: scrollCtrl,
-                  padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
-                  children: [
-                    // タイトル + 動作中バナー
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                  Expanded(
+                    child: ListView(
+                      controller: scrollCtrl,
+                      keyboardDismissBehavior:
+                          ScrollViewKeyboardDismissBehavior.onDrag,
+                      padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
                       children: [
-                        const Text('⚙  設定',
-                            style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold)),
-                        if (isActive) ...[
-                          const SizedBox(height: 8),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 12, vertical: 6),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFFFD700).withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(10),
-                              border: Border.all(
+                        // タイトル + 動作中バナー
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text('⚙  設定',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold)),
+                            if (isActive) ...[
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
                                   color: const Color(0xFFFFD700)
-                                      .withValues(alpha: 0.4)),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(Icons.play_circle_outline,
-                                    color: Color(0xFFFFD700), size: 14),
-                                const SizedBox(width: 6),
-                                Text(
-                                  'タイマー動作中 — アラート設定のみ変更可',
-                                  style: TextStyle(
-                                    color: const Color(0xFFFFD700)
-                                        .withValues(alpha: 0.9),
-                                    fontSize: 11,
-                                  ),
+                                      .withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                      color: const Color(0xFFFFD700)
+                                          .withValues(alpha: 0.4)),
                                 ),
-                              ],
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.play_circle_outline,
+                                        color: Color(0xFFFFD700), size: 14),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      'タイマー動作中 — アラート設定のみ変更可',
+                                      style: TextStyle(
+                                        color: const Color(0xFFFFD700)
+                                            .withValues(alpha: 0.9),
+                                        fontSize: 11,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                        const SizedBox(height: 24),
+
+                        // ── モード選択（動作中はロック）──
+                        _buildLockedSection(
+                          isActive,
+                          title: 'タイマーモード',
+                          child: Row(children: [
+                            _ModeChip(
+                              label: '▲ カウントアップ',
+                              selected: _settings.mode == TimerMode.countUp,
+                              activeColor: const Color(0xFF44FF88),
+                              onTap: locked(
+                                  isActive,
+                                  () => setState(() => _settings = _settings
+                                      .copyWith(mode: TimerMode.countUp))),
                             ),
-                          ),
-                        ],
-                      ],
-                    ),
-                    const SizedBox(height: 24),
-
-                    // ── モード選択（動作中はロック）──
-                    _buildLockedSection(
-                      isActive,
-                      title: 'タイマーモード',
-                      child: Row(children: [
-                        _ModeChip(
-                          label: '▲ カウントアップ',
-                          selected: _settings.mode == TimerMode.countUp,
-                          activeColor: const Color(0xFF44FF88),
-                          onTap: locked(isActive, () => setState(() => _settings =
-                              _settings.copyWith(mode: TimerMode.countUp))),
+                            const SizedBox(width: 12),
+                            _ModeChip(
+                              label: '▼ カウントダウン',
+                              selected: _settings.mode == TimerMode.countDown,
+                              activeColor: const Color(0xFFFF4444),
+                              onTap: locked(
+                                  isActive,
+                                  () => setState(() => _settings = _settings
+                                      .copyWith(mode: TimerMode.countDown))),
+                            ),
+                          ]),
                         ),
-                        const SizedBox(width: 12),
-                        _ModeChip(
-                          label: '▼ カウントダウン',
-                          selected: _settings.mode == TimerMode.countDown,
-                          activeColor: const Color(0xFFFF4444),
-                          onTap: locked(isActive, () => setState(() => _settings =
-                              _settings.copyWith(mode: TimerMode.countDown))),
-                        ),
-                      ]),
-                    ),
-                    const SizedBox(height: 24),
+                        const SizedBox(height: 24),
 
-                    // ── カウントダウン時間（動作中はロック）──
-                    if (_settings.mode == TimerMode.countDown) ...[
-                      _buildLockedSection(
-                        isActive,
-                        title: 'カウントダウン時間',
-                        child: Column(children: [
-                          _TimeInputRow(
-                            hourCtrl: _cdHourCtrl,
-                            minCtrl: _cdMinCtrl,
-                            secCtrl: _cdSecCtrl,
-                            accentColor: const Color(0xFFFF4444),
-                            showHours: true,
-                          ),
-                          const SizedBox(height: 6),
-                          _QuickTimeChips(
-                            accentColor: const Color(0xFFFF4444),
-                            options: const [
-                              ('1分', 0, 1, 0), ('3分', 0, 3, 0), ('5分', 0, 5, 0),
-                              ('10分', 0, 10, 0), ('15分', 0, 15, 0),
-                              ('20分', 0, 20, 0), ('30分', 0, 30, 0),
-                              ('45分', 0, 45, 0), ('1時間', 1, 0, 0),
-                              ('1.5時間', 1, 30, 0), ('2時間', 2, 0, 0),
-                            ],
-                            onSelect: locked(isActive, (h, m, s) {
-                              setState(() {
-                                _cdHourCtrl.text = '$h';
-                                _cdMinCtrl.text = '$m';
-                                _cdSecCtrl.text = '$s';
-                              });
-                            }),
-                          ),
-                        ]),
-                      ),
-                      const SizedBox(height: 24),
-                    ],
-
-                    // ── カウントアップ上限（動作中はロック）──
-                    if (_settings.mode == TimerMode.countUp) ...[
-                      _buildLockedSection(
-                        isActive,
-                        title: 'カウントアップ上限時間',
-                        subtitle: '0の場合は無制限',
-                        child: Column(children: [
-                          _TimeInputRow(
-                            hourCtrl: _cuHourCtrl,
-                            minCtrl: _cuMinCtrl,
-                            secCtrl: _cuSecCtrl,
-                            accentColor: const Color(0xFF44FF88),
-                            showHours: true,
-                          ),
-                          const SizedBox(height: 6),
-                          _QuickTimeChips(
-                            accentColor: const Color(0xFF44FF88),
-                            options: const [
-                              ('無制限', 0, 0, 0), ('5分', 0, 5, 0),
-                              ('10分', 0, 10, 0), ('15分', 0, 15, 0),
-                              ('20分', 0, 20, 0), ('30分', 0, 30, 0),
-                              ('45分', 0, 45, 0), ('1時間', 1, 0, 0),
-                              ('2時間', 2, 0, 0),
-                            ],
-                            onSelect: locked(isActive, (h, m, s) {
-                              setState(() {
-                                _cuHourCtrl.text = '$h';
-                                _cuMinCtrl.text = '$m';
-                                _cuSecCtrl.text = '$s';
-                              });
-                            }),
-                          ),
-                        ]),
-                      ),
-                      const SizedBox(height: 24),
-                    ],
-
-                    // ── 経過時間アラート（絶対値指定）──
-                    _buildElapsedAlertSection(
-                      accentColor: const Color(0xFF44FF88),
-                      selected: _settings.elapsedAlerts,
-                      onToggle: _toggleElapsed,
-                      onAddCustom: _addCustomElapsed,
-                    ),
-                    const SizedBox(height: 24),
-
-                    // ── 残り時間アラート（残り○秒/分になったら読む）──
-                    // カウントアップ: 上限設定時のみ表示
-                    // カウントダウン: 常に表示
-                    Builder(builder: (_) {
-                      if (_settings.mode == TimerMode.countUp) {
-                        final cuLimitNow = _toSec(_cuHourCtrl, _cuMinCtrl, _cuSecCtrl);
-                        if (cuLimitNow <= 0 && !isActive) {
-                          return const SizedBox.shrink();
-                        }
-                      }
-                      return Column(
-                        children: [
-                          _buildRemainingAlertSection(
-                            accentColor: const Color(0xFFFF4444),
-                            selected: _settings.remainingAlerts,
-                            onToggle: _toggleRemaining,
-                            onAddCustom: _addCustomRemaining,
+                        // ── カウントダウン時間（動作中はロック）──
+                        if (_settings.mode == TimerMode.countDown) ...[
+                          _buildLockedSection(
+                            isActive,
+                            title: 'カウントダウン時間',
+                            child: Column(children: [
+                              _TimeInputRow(
+                                hourCtrl: _cdHourCtrl,
+                                minCtrl: _cdMinCtrl,
+                                secCtrl: _cdSecCtrl,
+                                accentColor: const Color(0xFFFF4444),
+                                showHours: true,
+                              ),
+                              const SizedBox(height: 6),
+                              _QuickTimeChips(
+                                accentColor: const Color(0xFFFF4444),
+                                options: const [
+                                  ('1分', 0, 1, 0),
+                                  ('3分', 0, 3, 0),
+                                  ('5分', 0, 5, 0),
+                                  ('10分', 0, 10, 0),
+                                  ('15分', 0, 15, 0),
+                                  ('20分', 0, 20, 0),
+                                  ('30分', 0, 30, 0),
+                                  ('45分', 0, 45, 0),
+                                  ('1時間', 1, 0, 0),
+                                  ('1.5時間', 1, 30, 0),
+                                  ('2時間', 2, 0, 0),
+                                ],
+                                onSelect: locked(isActive, (h, m, s) {
+                                  setState(() {
+                                    _cdHourCtrl.text = '$h';
+                                    _cdMinCtrl.text = '$m';
+                                    _cdSecCtrl.text = '$s';
+                                  });
+                                }),
+                              ),
+                            ]),
                           ),
                           const SizedBox(height: 24),
                         ],
-                      );
-                    }),
 
-                    // ── 読み上げ内容サマリー ──
-                    _AnnounceSummaryCard(settings: _settings),
-                    const SizedBox(height: 24),
+                        // ── カウントアップ上限（動作中はロック）──
+                        if (_settings.mode == TimerMode.countUp) ...[
+                          _buildLockedSection(
+                            isActive,
+                            title: 'カウントアップ上限時間',
+                            subtitle: '0の場合は無制限',
+                            child: Column(children: [
+                              _TimeInputRow(
+                                hourCtrl: _cuHourCtrl,
+                                minCtrl: _cuMinCtrl,
+                                secCtrl: _cuSecCtrl,
+                                accentColor: const Color(0xFF44FF88),
+                                showHours: true,
+                              ),
+                              const SizedBox(height: 6),
+                              _QuickTimeChips(
+                                accentColor: const Color(0xFF44FF88),
+                                options: const [
+                                  ('無制限', 0, 0, 0),
+                                  ('5分', 0, 5, 0),
+                                  ('10分', 0, 10, 0),
+                                  ('15分', 0, 15, 0),
+                                  ('20分', 0, 20, 0),
+                                  ('30分', 0, 30, 0),
+                                  ('45分', 0, 45, 0),
+                                  ('1時間', 1, 0, 0),
+                                  ('2時間', 2, 0, 0),
+                                ],
+                                onSelect: locked(isActive, (h, m, s) {
+                                  setState(() {
+                                    _cuHourCtrl.text = '$h';
+                                    _cuMinCtrl.text = '$m';
+                                    _cuSecCtrl.text = '$s';
+                                  });
+                                }),
+                              ),
+                            ]),
+                          ),
+                          const SizedBox(height: 24),
+                        ],
 
-                    // ── 適用ボタン ──
-                    SizedBox(
+                        // ── 経過時間アラート（絶対値指定）──
+                        _buildElapsedAlertSection(
+                          accentColor: const Color(0xFF44FF88),
+                          selected: _settings.elapsedAlerts,
+                          onToggle: _toggleElapsed,
+                          onAddCustom: _addCustomElapsed,
+                        ),
+                        const SizedBox(height: 24),
+
+                        // ── 残り時間アラート（残り○秒/分になったら読む）──
+                        // カウントアップ: 上限設定時のみ表示
+                        // カウントダウン: 常に表示
+                        Builder(builder: (_) {
+                          if (_settings.mode == TimerMode.countUp) {
+                            final cuLimitNow =
+                                _toSec(_cuHourCtrl, _cuMinCtrl, _cuSecCtrl);
+                            if (cuLimitNow <= 0 && !isActive) {
+                              return const SizedBox.shrink();
+                            }
+                          }
+                          return Column(
+                            children: [
+                              _buildRemainingAlertSection(
+                                accentColor: const Color(0xFFFF4444),
+                                selected: _settings.remainingAlerts,
+                                onToggle: _toggleRemaining,
+                                onAddCustom: _addCustomRemaining,
+                              ),
+                              const SizedBox(height: 24),
+                            ],
+                          );
+                        }),
+
+                        // ── 読み上げ内容サマリー ──
+                        _AnnounceSummaryCard(settings: _settings),
+                      ],
+                    ),
+                  ),
+                  // ── 適用ボタン（画面下に固定。キーボードの上に表示）──
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                    child: SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: _apply,
+                        onPressed: () {
+                          FocusManager.instance.primaryFocus?.unfocus();
+                          _apply();
+                        },
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFF44FF88),
                           foregroundColor: const Color(0xFF0A0E1A),
@@ -1315,10 +1362,10 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                                 letterSpacing: 1)),
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
         );
       },
@@ -1334,8 +1381,15 @@ class _SettingsSheetState extends State<_SettingsSheet> {
   }) {
     // プリセット: 経過時間の絶対値（秒）
     const presets = [
-      ('30秒', 30), ('1分', 60), ('2分', 120), ('3分', 180),
-      ('5分', 300), ('10分', 600), ('15分', 900), ('20分', 1200), ('30分', 1800),
+      ('30秒', 30),
+      ('1分', 60),
+      ('2分', 120),
+      ('3分', 180),
+      ('5分', 300),
+      ('10分', 600),
+      ('15分', 900),
+      ('20分', 1200),
+      ('30分', 1800),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1360,7 +1414,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               onTap: () => _showCustomElapsedAlertDialog(
                   context, accentColor, onAddCustom),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(16),
@@ -1381,7 +1436,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                 onTap: () => onToggle(sec),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(
                     color: isSelected
                         ? accentColor.withValues(alpha: 0.18)
@@ -1458,8 +1514,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
     );
   }
 
-  void _showCustomElapsedAlertDialog(BuildContext context,
-      Color accentColor, void Function(int) onAdd) {
+  void _showCustomElapsedAlertDialog(
+      BuildContext context, Color accentColor, void Function(int) onAdd) {
     final minCtrl = TextEditingController(text: '0');
     final secCtrl = TextEditingController(text: '0');
 
@@ -1523,8 +1579,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('追加',
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            child:
+                const Text('追加', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -1540,9 +1596,15 @@ class _SettingsSheetState extends State<_SettingsSheet> {
   }) {
     // プリセット: 残り時間の絶対値（秒）
     const presets = [
-      ('残り10秒', 10), ('残り20秒', 20), ('残り30秒', 30),
-      ('残り1分', 60), ('残り2分', 120), ('残り3分', 180),
-      ('残り5分', 300), ('残り10分', 600), ('残り15分', 900),
+      ('残り10秒', 10),
+      ('残り20秒', 20),
+      ('残り30秒', 30),
+      ('残り1分', 60),
+      ('残り2分', 120),
+      ('残り3分', 180),
+      ('残り5分', 300),
+      ('残り10分', 600),
+      ('残り15分', 900),
     ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1567,7 +1629,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               onTap: () => _showCustomRemainingAlertDialog(
                   context, accentColor, onAddCustom),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                 decoration: BoxDecoration(
                   color: Colors.white.withValues(alpha: 0.05),
                   borderRadius: BorderRadius.circular(16),
@@ -1588,7 +1651,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                 onTap: () => onToggle(sec),
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 150),
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                   decoration: BoxDecoration(
                     color: isSelected
                         ? accentColor.withValues(alpha: 0.18)
@@ -1602,7 +1666,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                     ),
                   ),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    if (isSelected) ...[  
+                    if (isSelected) ...[
                       Icon(Icons.check, size: 12, color: accentColor),
                       const SizedBox(width: 4),
                     ],
@@ -1665,8 +1729,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
     );
   }
 
-  void _showCustomRemainingAlertDialog(BuildContext context,
-      Color accentColor, void Function(int) onAdd) {
+  void _showCustomRemainingAlertDialog(
+      BuildContext context, Color accentColor, void Function(int) onAdd) {
     final minCtrl = TextEditingController(text: '0');
     final secCtrl = TextEditingController(text: '0');
 
@@ -1730,8 +1794,8 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(10)),
             ),
-            child: const Text('追加',
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            child:
+                const Text('追加', style: TextStyle(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -1809,9 +1873,11 @@ class _TimeInputRow extends StatelessWidget {
               ctrl: hourCtrl!, label: '時', accentColor: accentColor, max: 99),
           _separator(),
         ],
-        _TimeField(ctrl: minCtrl, label: '分', accentColor: accentColor, max: 59),
+        _TimeField(
+            ctrl: minCtrl, label: '分', accentColor: accentColor, max: 59),
         _separator(),
-        _TimeField(ctrl: secCtrl, label: '秒', accentColor: accentColor, max: 59),
+        _TimeField(
+            ctrl: secCtrl, label: '秒', accentColor: accentColor, max: 59),
       ],
     );
   }
@@ -1856,6 +1922,11 @@ class _TimeField extends StatelessWidget {
             child: TextField(
               controller: ctrl,
               keyboardType: TextInputType.number,
+              textInputAction: TextInputAction.done,
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              onEditingComplete: () =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
               inputFormatters: [
                 FilteringTextInputFormatter.digitsOnly,
                 LengthLimitingTextInputFormatter(2),
@@ -1953,7 +2024,8 @@ class _ModeChip extends StatelessWidget {
               : const Color(0xFF1A1F30),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
-            color: selected ? activeColor : Colors.white.withValues(alpha: 0.15),
+            color:
+                selected ? activeColor : Colors.white.withValues(alpha: 0.15),
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -1992,8 +2064,7 @@ class _AnnounceSummaryCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Row(children: [
-            Icon(Icons.record_voice_over,
-                color: Color(0xFFFFD700), size: 16),
+            Icon(Icons.record_voice_over, color: Color(0xFFFFD700), size: 16),
             SizedBox(width: 8),
             Text('読み上げ内容',
                 style: TextStyle(
