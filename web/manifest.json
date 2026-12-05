@@ -1,6 +1,6 @@
 {
-    "name": "vr_timer",
-    "short_name": "vr_timer",
+    "name": "Beauty Timer",
+    "short_name": "Beauty Timer",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

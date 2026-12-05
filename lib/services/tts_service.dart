@@ -27,8 +27,11 @@ class TtsService {
     await tts.setLanguage('ja-JP');
     await tts.setVolume(1.0);
 
-    // 自然な話し方: やや落ち着いたペース・自然なピッチ
-    await tts.setSpeechRate(0.82);
+    // 話す速さはOSで基準値が違う。
+    // iOS: 0.0〜1.0 で標準が約0.5（0.82だと早口になる）
+    // Android/Web: 標準が1.0付近
+    final isIos = !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+    await tts.setSpeechRate(isIos ? 0.45 : 0.82);
     await tts.setPitch(1.05);
 
     // 日本語女性音声を優先して選択
