@@ -4,28 +4,29 @@ import AVFoundation
 import MediaPlayer
 
 @main
-@objc class AppDelegate: FlutterAppDelegate {
+@objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate {
   private var backgroundAudio: BackgroundAudioController?
 
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GeneratedPluginRegistrant.register(with: self)
-
-    if let registrar = self.registrar(forPlugin: "BeautyTimerBackgroundAudio") {
-      let channel = FlutterMethodChannel(
-        name: "beauty_timer/background",
-        binaryMessenger: registrar.messenger()
-      )
-      let controller = BackgroundAudioController(channel: channel)
-      self.backgroundAudio = controller
-      channel.setMethodCallHandler { [weak controller] call, result in
-        controller?.handle(call, result: result)
-      }
-    }
-
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  // UIScene 方式: プラグイン登録とメソッドチャンネル作成はここで行う
+  func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
+    GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+
+    let channel = FlutterMethodChannel(
+      name: "beauty_timer/background",
+      binaryMessenger: engineBridge.applicationRegistrar.messenger()
+    )
+    let controller = BackgroundAudioController(channel: channel)
+    self.backgroundAudio = controller
+    channel.setMethodCallHandler { [weak controller] call, result in
+      controller?.handle(call, result: result)
+    }
   }
 }
 
